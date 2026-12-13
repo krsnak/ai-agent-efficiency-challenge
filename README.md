@@ -7,6 +7,9 @@ Can your AI agent solve five identical technical tasks efficiently? Compare firs
 ## Requirements
 Python 3.10+ and a working Docker installation capable of running Linux/amd64 containers. The host OS is not prescribed. Use an isolated Docker environment without confidential data. macOS/Apple M1 (Colima/Rosetta) was tested end-to-end; Windows and Linux hosts have not yet been tested in practice. Internet access is needed for public images and verifier dependencies. Agent/model usage may incur separate costs.
 
+## Run with your agent
+Copy the [universal start prompt (English/Czech)](AGENT_PROMPT.md) into your terminal-capable agent to run the complete challenge, including reporting and cleanup. The manual procedure below remains available. Record substantive human assistance separately from orchestration interventions; disclose the orchestration mode.
+
 ## Quick start
 Download this repository as a ZIP and extract it, or clone it. Run the following in its directory (use `python3` or `py -3` if appropriate):
 

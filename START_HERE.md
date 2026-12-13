@@ -5,6 +5,9 @@ Jak efektivně dokáže váš AI agent vyřešit pět stejných technických úl
 ## Co potřebujete
 Python 3.10+ a funkční Docker pro Linux/amd64 (Windows: Docker Desktop s Linux kontejnery; Mac: Docker Desktop nebo Colima; Linux: Docker Engine). Internet pro stažení veřejných obrazů a testovacích závislostí. Hodnocení nepotřebuje vlastní server ani placený modelový API klíč. Vlastní agent může mít své náklady. Na Windows použijte podle instalace `py -3`, na Macu `python3` místo `python`.
 
+## Spuštění pomocí agenta
+Zkopírujte [univerzální startovací prompt](AGENT_PROMPT.md) do svého AI agenta s přístupem k terminálu. Prompt pokrývá celý benchmark včetně hodnocení, exportu a úklidu. Věcné lidské zásahy a zásahy do řízení běhu evidujte odděleně; uveďte režim orchestrace. Ruční postup níže zůstává dostupný.
+
 ## Spuštění
 V adresáři s `challenge.py` a `manifest.json` spusťte:
 
