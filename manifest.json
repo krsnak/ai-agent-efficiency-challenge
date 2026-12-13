@@ -1,0 +1,172 @@
+{
+  "challenge": "AI Agent Efficiency Challenge v1.1",
+  "source": "https://github.com/harbor-framework/terminal-bench-2",
+  "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+  "platform": "linux/amd64",
+  "cpus": 1,
+  "memory_mib": 2048,
+  "agent_timeout_s": 900,
+  "verifier_timeout_s": 900,
+  "tasks": [
+    {
+      "id": "headless-terminal",
+      "difficulty": "medium",
+      "category": "software-engineering",
+      "image": "alexgshaw/headless-terminal@sha256:eb7e209672bf6cef2785fafd9e13509b10626c327bcc2b37f5bf40ca83eaf3aa",
+      "compressed_mib": 59.4,
+      "instruction": {
+        "path": "headless-terminal/instruction.md",
+        "git_sha1": "e78b870751a77d8edd985337e91e82e886be507e",
+        "bytes": 755
+      },
+      "task_metadata": {
+        "path": "headless-terminal/task.toml",
+        "git_sha1": "ae409c73e012070b64d6759ecb9bb34b33b53168",
+        "bytes": 938
+      },
+      "metadata_sha256": "abe0de1ac3adff1fbf0e22e1765efbc061a412891fd255926ed92a5ccacf69e6",
+      "tests": [
+        {
+          "path": "headless-terminal/tests/test.sh",
+          "git_sha1": "64d358a67f2dd6b2dd691913dcf6742bd6840d10",
+          "bytes": 504
+        },
+        {
+          "path": "headless-terminal/tests/test_outputs.py",
+          "git_sha1": "6fac1d1ea28ed7b233dc552fd57518ba4292efec",
+          "bytes": 3676
+        }
+      ]
+    },
+    {
+      "id": "sqlite-db-truncate",
+      "difficulty": "medium",
+      "category": "debugging",
+      "image": "alexgshaw/sqlite-db-truncate@sha256:aabac93c93bd1f310e6a6fb893911d7735026ed18491c72133c9196a09092ca4",
+      "compressed_mib": 42.1,
+      "instruction": {
+        "path": "sqlite-db-truncate/instruction.md",
+        "git_sha1": "400761a50555169343a9e1971325805cb8fde877",
+        "bytes": 285
+      },
+      "task_metadata": {
+        "path": "sqlite-db-truncate/task.toml",
+        "git_sha1": "2f3eefeec1295cdfd59b31114f0e525d54a40511",
+        "bytes": 872
+      },
+      "metadata_sha256": "56061acd75d9933aa554aeb249b85d7d081227fca1b71a3da7e3dc97a675723e",
+      "tests": [
+        {
+          "path": "sqlite-db-truncate/tests/test.sh",
+          "git_sha1": "cb4a41a45e4b23f4d1f1392fd68f6e47c5dbbf57",
+          "bytes": 608
+        },
+        {
+          "path": "sqlite-db-truncate/tests/test_outputs.py",
+          "git_sha1": "8e9fecdbd6340344bc35cdb2c1abf260d30581c2",
+          "bytes": 1097
+        }
+      ]
+    },
+    {
+      "id": "openssl-selfsigned-cert",
+      "difficulty": "medium",
+      "category": "security",
+      "image": "alexgshaw/openssl-selfsigned-cert@sha256:4c948a4e630af2435ae0a19108fc0814a946ac2fa29a512469e0fc77b38c8c12",
+      "compressed_mib": 42.1,
+      "instruction": {
+        "path": "openssl-selfsigned-cert/instruction.md",
+        "git_sha1": "8ed50b24d2b05ab1516f539891def9abed8c54a3",
+        "bytes": 1381
+      },
+      "task_metadata": {
+        "path": "openssl-selfsigned-cert/task.toml",
+        "git_sha1": "9860901f6ec77f8fef9bc0c6056d007339dfab57",
+        "bytes": 939
+      },
+      "metadata_sha256": "75c8913f0fa15890786c11999cde920b8bfc10d4ce8a14edf1e76985a2ac5800",
+      "tests": [
+        {
+          "path": "openssl-selfsigned-cert/tests/test.sh",
+          "git_sha1": "cb4a41a45e4b23f4d1f1392fd68f6e47c5dbbf57",
+          "bytes": 608
+        },
+        {
+          "path": "openssl-selfsigned-cert/tests/test_outputs.py",
+          "git_sha1": "e81aaade16184e40e7e3543b404222a723464613",
+          "bytes": 5878
+        }
+      ]
+    },
+    {
+      "id": "extract-elf",
+      "difficulty": "medium",
+      "category": "file-operations",
+      "image": "alexgshaw/extract-elf@sha256:6932e4cb318464307eacd497ef8dc617eaf551b6a90231f815ec0b911895cfed",
+      "compressed_mib": 331.3,
+      "instruction": {
+        "path": "extract-elf/instruction.md",
+        "git_sha1": "ce3bd38fc03d39872614bbd3c12f103496021ed4",
+        "bytes": 680
+      },
+      "task_metadata": {
+        "path": "extract-elf/task.toml",
+        "git_sha1": "e96fdeff8886bb786f40601407737535039ee94a",
+        "bytes": 817
+      },
+      "metadata_sha256": "14e2c28fd7cc1c9c7b64ab0db5565899fed538e38c55074824647cacc3f7a172",
+      "tests": [
+        {
+          "path": "extract-elf/tests/test.sh",
+          "git_sha1": "b3082c54942b8928ce8bb71ce1dad7a27d6802f2",
+          "bytes": 662
+        },
+        {
+          "path": "extract-elf/tests/test_outputs.py",
+          "git_sha1": "ab9cc71d88ffec0237835ad8b6615faa3fcafcd8",
+          "bytes": 12585
+        }
+      ]
+    },
+    {
+      "id": "write-compressor",
+      "difficulty": "hard",
+      "category": "software-engineering",
+      "image": "alexgshaw/write-compressor@sha256:3618e1f8a997b437c09cd3dbaac736705809c05f6f12f584b65722175970ebe1",
+      "compressed_mib": 278.4,
+      "instruction": {
+        "path": "write-compressor/instruction.md",
+        "git_sha1": "dbd7c57c59fd91f5fa37711bd335b9c7cc8b8d4d",
+        "bytes": 373
+      },
+      "task_metadata": {
+        "path": "write-compressor/task.toml",
+        "git_sha1": "ef8bc825dced411ecc37c987bfa3774d08bcc060",
+        "bytes": 866
+      },
+      "metadata_sha256": "6066a509066433c97c417fea68c4e3e73996f698dcdcbabe07718835eea355a6",
+      "tests": [
+        {
+          "path": "write-compressor/tests/original-data.txt",
+          "git_sha1": "9f4325093117692bb4d21c32e2b855e6b66ea509",
+          "bytes": 4868
+        },
+        {
+          "path": "write-compressor/tests/original-decomp.c",
+          "git_sha1": "721482126ae1208b0ded9302094f655aefd606f6",
+          "bytes": 1262
+        },
+        {
+          "path": "write-compressor/tests/test.sh",
+          "git_sha1": "cb4a41a45e4b23f4d1f1392fd68f6e47c5dbbf57",
+          "bytes": 608
+        },
+        {
+          "path": "write-compressor/tests/test_outputs.py",
+          "git_sha1": "a543ddc26644648b1160baed5ca391c078e10ba0",
+          "bytes": 2427
+        }
+      ]
+    }
+  ]
+}

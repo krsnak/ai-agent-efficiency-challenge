@@ -1,0 +1,8 @@
+/runs/
+/inputs/
+/__pycache__/
+*.pyc
+/.venv/
+/.env
+/.env.*
+/docker-config/
