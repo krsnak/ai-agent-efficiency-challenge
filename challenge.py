@@ -135,7 +135,18 @@ def read_grading_evidence(reward_file, ctrf_file):
         raise RuntimeError("Unexpected grading evidence")
     if not isinstance(records, list) or total < 1 or len(records) != total or min(passed, failed) < 0 or passed + failed > total:
         raise RuntimeError("No complete test execution evidence")
-    if (reward == 1 and (passed != total or failed != 0)) or (reward == 0 and failed < 1):
+    allowed_statuses = ("passed", "failed", "skipped", "pending", "other")
+    if any(not isinstance(record, dict) or record.get("status") not in allowed_statuses for record in records):
+        raise RuntimeError("Invalid official test record")
+    statuses = [record["status"] for record in records]
+    if statuses.count("passed") != passed or statuses.count("failed") != failed:
+        raise RuntimeError("Test summary and records disagree")
+    for status in ("skipped", "pending", "other"):
+        if status in counts and (type(counts[status]) is not int or counts[status] != statuses.count(status)):
+            raise RuntimeError("Test summary and records disagree")
+    # The pinned verifier derives its reward from the pytest process exit,
+    # which can be nonzero even after all individual tests have passed.
+    if (reward == 1 and (passed != total or failed != 0)) or (reward == 0 and failed < 1 and passed != total):
         raise RuntimeError("Reward and test evidence disagree")
     return {"reward": int(reward), "test_counts": {"total": total, "passed": passed, "failed": failed}}
 
@@ -161,12 +172,16 @@ def grade(run, task, candidate, evidence):
                 c, "bash", "/tests/test.sh"], stdout=out, stderr=subprocess.STDOUT,
                 timeout=M["verifier_timeout_s"], check=False)
         exit_code = p.returncode
+        if exit_code != 0:
+            raise RuntimeError("Official verifier did not complete successfully; exit=" + str(exit_code))
         reward_file = evidence / "reward.txt"
         cp = docker("cp", c + ":/logs/verifier/reward.txt", reward_file, check=False, timeout=30)
         if cp.returncode or not reward_file.is_file():
             raise RuntimeError("Missing official reward; verifier exit=" + str(exit_code))
         ctrf_file = evidence / "ctrf.json"
-        docker("cp", c + ":/logs/verifier/ctrf.json", ctrf_file, check=False, timeout=30)
+        cp = docker("cp", c + ":/logs/verifier/ctrf.json", ctrf_file, check=False, timeout=30)
+        if cp.returncode or not ctrf_file.is_file():
+            raise RuntimeError("Missing or incomplete official test report")
         return {**read_grading_evidence(reward_file, ctrf_file), "verifier_exit": exit_code, "status": "graded",
             "verifier_seconds": round(time.monotonic() - verifier_started, 3)}
     finally:
